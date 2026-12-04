@@ -1,0 +1,8 @@
+build/
+var/cache/
+tools/__pycache__/
+__pycache__/
+*.pyc
+.DS_Store
+book[0-9][0-9]/data/*/raw/
+book[0-9][0-9]/images/rights/
