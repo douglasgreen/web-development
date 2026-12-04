@@ -2,13 +2,24 @@
 
 *Programming, Memory, and Problem Solving*
 
-**Book 1 of 17** in the integrated web-development series. The book is at **Stage 0 — Set up the book**: its identity, audience, genre, scope, and series position are recorded, while the full plan, chapter program, visuals, data, and budget are written in Stage 1.
+**Book 1 of 17** in the integrated web-development series. The book is at **Stage 1 — Plan the book**: the full plan, chapter program, appendices, visual register, data register, and budget are written. Stage 2 seeds the manuscript files.
 
 ## What this book does
 
-Python 3 programming: expressions, control flow, functions, collections, files, errors, testing, modules, and a first model of memory and cost. Problem decomposition, debugging, reading documentation, and small projects that connect programs to the machine.
+The book teaches Python 3 programming and the problem-solving habits behind it: expressions, control flow, functions, collections, modules, files, errors, testing, memory and aliasing, a first model of cost, debugging, refactoring, and a capstone project. It is written for readers with no prior programming experience who are comfortable with a computer and a terminal.
 
-The provisional thesis is: Programming is disciplined problem solving over an explicit machine model. Fluency comes from connecting syntax, control flow, data, memory, and evidence of correctness, not from memorizing a language.
+The thesis is: programming is disciplined problem solving over an explicit machine model. Fluency comes from connecting syntax, control flow, data, memory, and evidence of correctness, not from memorizing a language.
+
+## Plan at a glance
+
+- **Length:** 30 chapters in 7 parts, with a 10,000-word Introduction.
+- **Capstone:** a small reading log built across Chapters 28–30.
+- **Appendices:** A, Python language and standard-library reference; B, command-line and tooling guide; C, worked exercise answers.
+- **Back matter:** glossary and further reading.
+- **Visuals:** seven original figures.
+- **Tables:** nine display tables supported by six data records.
+- **Budget:** 297,500 body words and 605 text pages at 500 words per text page.
+- **Preface:** none. The Introduction is the first manuscript unit.
 
 ## Series position
 
@@ -20,11 +31,11 @@ The provisional thesis is: Programming is disciplined problem solving over an ex
 ## Book records
 
 - **Metadata:** [`metadata.yaml`](metadata.yaml).
-- **Book plan:** [`outline.md`](outline.md) — overview, provisional structure, budget placeholders, and conventions.
-- **Current state:** [`status.md`](status.md) — stage, file status, and blockers.
-- **Visual register:** [`visuals.md`](visuals.md) — maps, figures, images, captions, alt text, and rights.
+- **Book plan:** [`outline.md`](outline.md) — overview, parts, chapters, appendices, back matter, visuals, data, budget, and conventions.
+- **Current state:** [`status.md`](status.md) — stage, file status, production status, and blockers.
+- **Visual register:** [`visuals.md`](visuals.md) — seven figures with claims, captions, alt text, assets, rights, and status.
 - **Manuscript:** [`front/`](front/), [`body/`](body/), and [`back/`](back/).
-- **Data:** [`data/`](data/) — the records behind the tables.
+- **Data:** [`data/`](data/) — the records behind the tables, planned in Stage 5.
 - **Visual assets:** [`images/`](images/) — the cover and publication images.
 
 Build and check this book from the repository root:

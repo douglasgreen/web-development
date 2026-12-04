@@ -10,7 +10,7 @@ Every book-specific file lives in its own two-digit directory: [`book01/`](book0
 
 ## Books in this repository
 
-All seventeen books are at **Stage 0 — Set up the book**. Each directory has metadata, an overview, a genre choice, a series position, a status record, and a scaffold manuscript. Stage 1 writes the full plan for each book.
+Book 01 is at **Stage 1 — Plan the book**, with its full part, chapter, appendix, visual, data, and budget plan. The other sixteen books remain at **Stage 0 — Set up the book**. Each directory has metadata, an overview, a genre choice, a series position, a status record, and a scaffold manuscript; Stage 1 writes the full plan for the remaining books.
 
 | # | Book | Title | Genre | Prerequisites |
 |---:|---|---|---|---|

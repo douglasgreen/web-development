@@ -7,6 +7,9 @@ This directory holds the records behind the book's tables. A table in `front/`,
 plan is [`outline.md`](../outline.md). The status of each dataset is in
 [`status.md`](../status.md) and in the dataset's own README.
 
+**Status:** Stage 1 plan only. Six records are planned in outline §14; no dataset
+directory exists yet. Stage 5 creates the contracts, ledgers, cells, and checks.
+
 ## Layout
 
 ```text

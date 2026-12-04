@@ -152,7 +152,7 @@ No preface is planned. The Introduction is `front/00-introduction.md`. The real 
 
 **Word target:** To be set in Stage 1.
 
-At least one appendix is required. A glossary, works list, further-reading guide, afterword, or index is named back matter, not an appendix. The Stage 1 plan chooses the appendix program and at most one works-list form.
+At least one appendix is required. A glossary, works list, further-reading guide, or afterword is named back matter, not an appendix. The Stage 1 plan chooses the appendix program and at most one works-list form.
 
 ---
 
@@ -190,7 +190,7 @@ No preface row is needed because no preface is planned. If the Stage 1 plan adds
 | Decision | This book | Notes |
 |---|---|---|
 | **Genre document** | `docs/genres/math.md` | The dominant genre. The required modules are named in §1.6. |
-| **Index** | Deferred to Stage 1 | No page-number index in the EPUB. If the book is used for lookup, an HTML index is the planned form. |
+| **Index** | No index | No back-of-book index. Search, the table of contents, and the glossary carry lookup. |
 | **Exercises and answer key** | Required for self-study | The default is a separate answer-key appendix; Stage 1 fixes the location and numbering. |
 | **Translation policy** | English only | Translated quotations, titles, and terms are marked and sourced. |
 | **Calendar** | Gregorian | Dates from other systems are converted and the original is noted. |
