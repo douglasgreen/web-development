@@ -9,10 +9,10 @@ Stage 2 creates them from this outline.
 [`docs/writing-process.md`](../docs/writing-process.md).
 
 **Contents.** [Overview](#1-book-overview) · [Structure](#2-structure-at-a-glance) ·
-[Front matter](#3-front-matter) · [Part 1](#4-part-1-first-programs) ·
-[Part 2](#5-part-2-control-flow) · [Part 3](#6-part-3-functions-and-decomposition) ·
-[Part 4](#7-part-4-data-and-collections) · [Part 5](#8-part-5-structure-and-persistence) ·
-[Part 6](#9-part-6-correctness-memory-and-cost) · [Part 7](#10-part-7-capstone) ·
+[Front matter](#3-front-matter) · [Part 1](#4-part-1--first-programs) ·
+[Part 2](#5-part-2--control-flow) · [Part 3](#6-part-3--functions-and-decomposition) ·
+[Part 4](#7-part-4--data-and-collections) · [Part 5](#8-part-5--structure-and-persistence) ·
+[Part 6](#9-part-6--correctness-memory-and-cost) · [Part 7](#10-part-7--capstone) ·
 [Appendices](#11-appendices) · [Named back matter](#12-named-back-matter) ·
 [Visual register](#13-visual-register) · [Data register](#14-data-register) ·
 [Budget](#15-length-and-budget) · [Conventions](#16-conventions-and-decisions) ·

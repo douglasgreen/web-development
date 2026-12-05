@@ -1,6 +1,6 @@
 # Computer Networking
 
-_From Packets to Web Requests_
+_From Packets to Web Requests._
 
 **Book 7 of 17** in the integrated web-development series. The book is at **Stage 0 — Set up the
 book**: its identity, audience, genre, scope, and series position are recorded, while the full plan,

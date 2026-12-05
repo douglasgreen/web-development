@@ -1,6 +1,6 @@
 # Software Engineering
 
-_Design, Delivery, and Maintenance_
+_Design, Delivery, and Maintenance._
 
 **Book 11 of 17** in the integrated web-development series. The book is at **Stage 0 — Set up the
 book**: its identity, audience, genre, scope, and series position are recorded, while the full plan,

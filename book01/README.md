@@ -1,6 +1,6 @@
 # Introduction to Computer Science
 
-_Programming, Memory, and Problem Solving_
+_Programming, Memory, and Problem Solving._
 
 **Book 1 of 17** in the integrated web-development series. The book is at **Stage 1 — Plan the
 book**: the full plan, chapter program, appendices, visual register, data register, and budget are

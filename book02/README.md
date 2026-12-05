@@ -1,6 +1,6 @@
 # Discrete Mathematics
 
-_Logic, Proof, and Structures for Computing_
+_Logic, Proof, and Structures for Computing._
 
 **Book 2 of 17** in the integrated web-development series. The book is at **Stage 0 — Set up the
 book**: its identity, audience, genre, scope, and series position are recorded, while the full plan,
