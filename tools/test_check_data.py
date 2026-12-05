@@ -9,8 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_data  # noqa: E402
-
+import check_data
 
 CHAPTER = """# Appendix B — Test
 
@@ -38,9 +37,7 @@ class CheckDataTest(unittest.TestCase):
         (self.root / "back").mkdir()
         self.owner = self.root / "data" / "appendix-b"
         self.owner.mkdir(parents=True)
-        (self.root / "back" / "01-appendix-b.md").write_text(
-            CHAPTER, encoding="utf-8"
-        )
+        (self.root / "back" / "01-appendix-b.md").write_text(CHAPTER, encoding="utf-8")
         for name in ("README.md", "contract.md", "checks.md", "exceptions.md"):
             (self.owner / name).write_text("# Record\n", encoding="utf-8")
         (self.owner / "ledger.csv").write_text(LEDGER, encoding="utf-8")

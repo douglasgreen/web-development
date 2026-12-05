@@ -117,8 +117,7 @@ def resolve_book_root(root: Path) -> Path:
     if len(books) > 1:
         names = ", ".join(path.name for path in books)
         raise ValueError(
-            f"multiple book directories found ({names}); "
-            "choose one with --root bookNN"
+            f"multiple book directories found ({names}); choose one with --root bookNN"
         )
     return root
 
@@ -389,8 +388,7 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
                 continue
             unknown(
                 path,
-                "NN-part-introduction.md, NN-chapter-N.md, or "
-                "NN-part-conclusion.md",
+                "NN-part-introduction.md, NN-chapter-N.md, or NN-part-conclusion.md",
             )
         entries.sort(key=lambda item: item[0])
         check_sequence(add, entries, part_dir, "part")
@@ -462,8 +460,7 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
                 "chapter-limit",
                 body_dir,
                 1,
-                f"{len(all_chapters)} chapters found; the maximum is "
-                f"{MAX_CHAPTERS}",
+                f"{len(all_chapters)} chapters found; the maximum is {MAX_CHAPTERS}",
             )
         expected = list(range(1, len(all_chapters) + 1))
         if chapter_numbers != expected:
@@ -522,9 +519,7 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
         back_entries.sort(key=lambda item: item[0])
         check_sequence(add, back_entries, back_dir, "back")
 
-        appendix_letters = [
-            kind.split(":", 1)[1] for _, kind, _ in appendix_entries
-        ]
+        appendix_letters = [kind.split(":", 1)[1] for _, kind, _ in appendix_entries]
         if not appendix_entries:
             add(
                 "error",
@@ -534,17 +529,14 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
                 "at least one appendix file is required in back/",
             )
         else:
-            expected = [
-                chr(ord("a") + i) for i in range(len(appendix_entries))
-            ]
+            expected = [chr(ord("a") + i) for i in range(len(appendix_entries))]
             if appendix_letters != expected:
                 add(
                     "error",
                     "appendix-sequence",
                     back_dir,
                     1,
-                    f"appendix letters are {appendix_letters}, expected "
-                    f"{expected}",
+                    f"appendix letters are {appendix_letters}, expected {expected}",
                 )
 
         kind_counts = Counter(kind for _, kind, _ in back_matter_entries)
@@ -580,15 +572,17 @@ def discover_manifest(root: Path) -> tuple[list[Path], list[Issue]]:
                         1,
                         "the afterword must precede the appendices",
                     )
-                if kind in ("glossary", *WORKS_LIST_KINDS, "index"):
-                    if index < last_appendix:
-                        add(
-                            "error",
-                            "back-matter-order",
-                            path,
-                            1,
-                            f"{kind} must follow the appendices",
-                        )
+                if (
+                    kind in ("glossary", *WORKS_LIST_KINDS, "index")
+                    and index < last_appendix
+                ):
+                    add(
+                        "error",
+                        "back-matter-order",
+                        path,
+                        1,
+                        f"{kind} must follow the appendices",
+                    )
         paths.extend(path for _, _, path in back_entries)
 
     for path in manuscript_paths(root):
@@ -656,7 +650,7 @@ def mask_document(text: str) -> list[str]:
     fence = ""
     for line in lines:
         stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
+        if stripped.startswith(("```", "~~~")):
             marker = stripped[:3]
             if not in_fence:
                 in_fence, fence = True, marker
@@ -725,10 +719,8 @@ def split_row(line: str) -> list[str]:
     value = line.strip()
     while value.startswith(">"):
         value = value[1:].lstrip()
-    if value.startswith("|"):
-        value = value[1:]
-    if value.endswith("|"):
-        value = value[:-1]
+    value = value.removeprefix("|")
+    value = value.removesuffix("|")
     return [cell.strip() for cell in re.split(r"(?<!\\)\|", value)]
 
 
@@ -778,9 +770,7 @@ def count_words(text: str, defs: dict[str, int]) -> int:
         text,
         flags=re.DOTALL | re.IGNORECASE,
     )
-    text = re.sub(
-        r"!\[[^\]]*\]\([^)]*\)", blank_preserving_newlines, text
-    )
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", blank_preserving_newlines, text)
     text = HTML_TAG_RE.sub(blank_preserving_newlines, text)
     text = re.sub(
         r"\]\([^)]*\)",
@@ -795,7 +785,7 @@ def count_words(text: str, defs: dict[str, int]) -> int:
     in_fence = False
     fence = ""
     def_lines = set()
-    for key, start in defs.items():
+    for start in defs.values():
         def_lines.add(start)
         n = start
         while n < len(lines):
@@ -807,7 +797,7 @@ def count_words(text: str, defs: dict[str, int]) -> int:
             n += 1
     for i, line in enumerate(lines, start=1):
         stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
+        if stripped.startswith(("```", "~~~")):
             marker = stripped[:3]
             if not in_fence:
                 in_fence, fence = True, marker
@@ -831,7 +821,7 @@ def strip_code_for_links(text: str) -> str:
     in_fence = False
     for line in text.splitlines():
         stripped = line.lstrip()
-        if stripped.startswith("```") or stripped.startswith("~~~"):
+        if stripped.startswith(("```", "~~~")):
             in_fence = not in_fence
             lines.append("")
             continue
@@ -842,12 +832,8 @@ def strip_code_for_links(text: str) -> str:
     return "\n".join(lines)
 
 
-LINK_TARGET_RE = re.compile(
-    r"\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+[\"'][^)]*[\"'])?\s*\)"
-)
-MARKDOWN_IMAGE_RE = re.compile(
-    r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+[\"'][^)]*[\"'])?\)"
-)
+LINK_TARGET_RE = re.compile(r"\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+[\"'][^)]*[\"'])?\s*\)")
+MARKDOWN_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+[\"'][^)]*[\"'])?\)")
 HTML_IMAGE_RE = re.compile(r"<img\b[^>]*>", re.IGNORECASE | re.DOTALL)
 HTML_ATTR_RE = re.compile(
     r"""\b(src|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""",
@@ -905,9 +891,7 @@ def mentions_path(text: str, path: Path, root: Path) -> bool:
 def html_attributes(tag: str) -> dict[str, str]:
     attributes: dict[str, str] = {}
     for match in HTML_ATTR_RE.finditer(tag):
-        value = next(
-            (group for group in match.groups()[1:] if group is not None), ""
-        )
+        value = next((group for group in match.groups()[1:] if group is not None), "")
         attributes[match.group(1).lower()] = value
     return attributes
 
@@ -1046,7 +1030,11 @@ class Checker:
             actual = [h.number[0] for h in numbered_h2]
             if actual != expected:
                 first_bad = next(
-                    (h for h, want in zip(numbered_h2, expected) if h.number[0] != want),
+                    (
+                        h
+                        for h, want in zip(numbered_h2, expected)
+                        if h.number[0] != want
+                    ),
                     numbered_h2[-1],
                 )
                 self.add(
@@ -1329,9 +1317,7 @@ class Checker:
                         start,
                         f"citation note {key!r} uses an example URL",
                     )
-            if re.search(
-                r"\bAccessed\s+\[[^\]]*date[^\]]*\]", block, re.IGNORECASE
-            ):
+            if re.search(r"\bAccessed\s+\[[^\]]*date[^\]]*\]", block, re.IGNORECASE):
                 self.add(
                     "warning",
                     "note-placeholder-date",
@@ -1482,8 +1468,7 @@ class Checker:
                 "visual-not-in-outline",
                 self.root / "visuals.md",
                 int(row.get("line", "1")),
-                f"visuals.md registers {visual_id!r} but the outline does not "
-                "name it",
+                f"visuals.md registers {visual_id!r} but the outline does not name it",
             )
 
     def check_images(self, doc: Doc) -> None:
@@ -1523,7 +1508,7 @@ class Checker:
                     "image-alt-missing",
                     doc.path,
                     reference.line,
-                    "image has no alt attribute; use alt=\"\" only if decorative",
+                    'image has no alt attribute; use alt="" only if decorative',
                 )
                 continue
             alt = normalize_text(reference.alt)
@@ -1548,15 +1533,18 @@ class Checker:
                 )
             else:
                 registered_alt = normalize_text(entry.get("alt", ""))
-                if registered_alt and registered_alt not in ("—", "–", "-"):
-                    if registered_alt != alt:
-                        self.add(
-                            "warning",
-                            "visual-alt-mismatch",
-                            doc.path,
-                            reference.line,
-                            "manuscript alt text differs from the visual register",
-                        )
+                if (
+                    registered_alt
+                    and registered_alt not in ("—", "–", "-")
+                    and registered_alt != alt
+                ):
+                    self.add(
+                        "warning",
+                        "visual-alt-mismatch",
+                        doc.path,
+                        reference.line,
+                        "manuscript alt text differs from the visual register",
+                    )
 
     def check_visual_register(self) -> None:
         register = self.load_visual_register()
@@ -1660,9 +1648,10 @@ class Checker:
             if not path_part:
                 continue
             target_path = (self.root / path_part).resolve()
-            if path_part.startswith(
-                (f"{FRONT}/", f"{BODY}/", f"{BACK}/")
-            ) and target_path.suffix == ".md":
+            if (
+                path_part.startswith((f"{FRONT}/", f"{BODY}/", f"{BACK}/"))
+                and target_path.suffix == ".md"
+            ):
                 links.setdefault(target_path, line)
             if not target_path.exists():
                 self.add(
@@ -1785,9 +1774,7 @@ def slugify(text: str) -> str:
 # Runner
 
 
-def run(
-    paths: list[Path] | None, root: Path, full_manifest: bool = False
-) -> Checker:
+def run(paths: list[Path] | None, root: Path, full_manifest: bool = False) -> Checker:
     """Run the checker over explicit paths or the discovered manifest."""
     checker = Checker(root)
     discovered = paths is None
@@ -1867,9 +1854,7 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as error:
         parser.error(str(error))
     if args.paths:
-        paths = [
-            Path(p) if Path(p).is_absolute() else (root / p) for p in args.paths
-        ]
+        paths = [Path(p) if Path(p).is_absolute() else (root / p) for p in args.paths]
         full_manifest = False
     else:
         paths = None

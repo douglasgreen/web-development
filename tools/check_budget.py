@@ -51,11 +51,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import check_book  # noqa: E402
+import check_book
 
-MEASURE_RE = re.compile(
-    r"(\d[\d,]*)\s+words\s+per\s+(?:text\s+)?page", re.IGNORECASE
-)
+MEASURE_RE = re.compile(r"(\d[\d,]*)\s+words\s+per\s+(?:text\s+)?page", re.IGNORECASE)
 DASHES = {"", "—", "–", "-"}
 
 
@@ -271,9 +269,7 @@ class BudgetChecker:
         self.actual_pages = 0
         self.mapped_paths: set[Path] = set()
 
-    def add(
-        self, level: str, code: str, path: Path, line: int, message: str
-    ) -> None:
+    def add(self, level: str, code: str, path: Path, line: int, message: str) -> None:
         self.issues.append(Issue(level, code, path, line, message))
 
     def run(self) -> None:
@@ -317,15 +313,11 @@ class BudgetChecker:
             for row in self.budget.rows
         )
         individual_part_introductions = any(
-            re.fullmatch(
-                r"part\s+\d+\s+introduction", row.component, re.IGNORECASE
-            )
+            re.fullmatch(r"part\s+\d+\s+introduction", row.component, re.IGNORECASE)
             for row in self.budget.rows
         )
         individual_part_conclusions = any(
-            re.fullmatch(
-                r"part\s+\d+\s+conclusion", row.component, re.IGNORECASE
-            )
+            re.fullmatch(r"part\s+\d+\s+conclusion", row.component, re.IGNORECASE)
             for row in self.budget.rows
         )
         individual_back_matter = any(
@@ -380,9 +372,7 @@ class BudgetChecker:
                 for path in paths:
                     doc = check_book.parse_document(path)
                     row.actual_words += doc.words
-                    row.actual_pages += math.ceil(
-                        doc.words / self.budget.measure
-                    )
+                    row.actual_pages += math.ceil(doc.words / self.budget.measure)
                     self.mapped_paths.add(path.resolve())
                 self.actual_words += row.actual_words
                 self.actual_pages += row.actual_pages
@@ -429,27 +419,33 @@ class BudgetChecker:
                     f"budget row {row.component!r} has words but no manuscript file",
                 )
 
-            if row.words is not None and row.actual_words is not None:
-                if row.words != row.actual_words:
-                    self.add(
-                        "warning",
-                        "budget-words",
-                        outline,
-                        row.line,
-                        f"{row.component}: outline says {row.words:,} words; "
-                        f"checker counts {row.actual_words:,}",
-                    )
-            if row.pages is not None and row.actual_pages is not None:
-                if row.pages != row.actual_pages:
-                    self.add(
-                        "warning",
-                        "budget-pages",
-                        outline,
-                        row.line,
-                        f"{row.component}: outline says {row.pages} text pages; "
-                        f"{row.actual_words:,} words at {self.budget.measure} "
-                        f"words/page gives {row.actual_pages}",
-                    )
+            if (
+                row.words is not None
+                and row.actual_words is not None
+                and row.words != row.actual_words
+            ):
+                self.add(
+                    "warning",
+                    "budget-words",
+                    outline,
+                    row.line,
+                    f"{row.component}: outline says {row.words:,} words; "
+                    f"checker counts {row.actual_words:,}",
+                )
+            if (
+                row.pages is not None
+                and row.actual_pages is not None
+                and row.pages != row.actual_pages
+            ):
+                self.add(
+                    "warning",
+                    "budget-pages",
+                    outline,
+                    row.line,
+                    f"{row.component}: outline says {row.pages} text pages; "
+                    f"{row.actual_words:,} words at {self.budget.measure} "
+                    f"words/page gives {row.actual_pages}",
+                )
 
         total = next((row for row in self.budget.rows if row.is_total), None)
         if total is not None:
@@ -531,9 +527,7 @@ def main(argv: list[str] | None = None) -> int:
             rows.append(
                 {
                     "component": row.component,
-                    "file": (
-                        str(row.path.relative_to(root)) if row.path else None
-                    ),
+                    "file": (str(row.path.relative_to(root)) if row.path else None),
                     "outline_words": row.words,
                     "checker_words": row.actual_words,
                     "outline_pages": row.pages,
@@ -552,9 +546,7 @@ def main(argv: list[str] | None = None) -> int:
                         "errors": len(errors),
                         "warnings": len(warnings),
                     },
-                    "issues": [
-                        issue.as_dict(root) for issue in checker.issues
-                    ],
+                    "issues": [issue.as_dict(root) for issue in checker.issues],
                 },
                 indent=2,
                 ensure_ascii=False,

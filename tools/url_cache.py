@@ -31,11 +31,12 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Any, Iterator, Sequence
+from typing import Any, ClassVar, TextIO
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -123,26 +124,30 @@ def url_to_filename(norm_url: str, ext: str = ".md") -> str:
     return f"{digest}-{slug}{ext}"
 
 
+def open_lock_file(lock_path: Path) -> TextIO:
+    """Open the manifest lock file, translating open errors."""
+    try:
+        return open(lock_path, "a", encoding="utf-8")
+    except OSError as exc:
+        raise RuntimeError(f"Cannot open URL cache lock: {exc}") from exc
+
+
 @contextmanager
 def manifest_lock(lock_path: Path) -> Iterator[None]:
     """Hold an exclusive advisory lock for one manifest update."""
     lock_path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        lock_file = open(lock_path, "a", encoding="utf-8")
-    except OSError as exc:
-        raise RuntimeError(f"Cannot open URL cache lock: {exc}") from exc
-    try:
+    with open_lock_file(lock_path) as lock_file:
         try:
             fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
         except OSError as exc:
             raise RuntimeError(f"Cannot lock URL cache manifest: {exc}") from exc
-        yield
-    finally:
         try:
-            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
-        except OSError:
-            pass
-        lock_file.close()
+            yield
+        finally:
+            try:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+            except OSError:
+                pass
 
 
 def load_manifest(manifest_path: Path) -> dict[str, Any]:
@@ -154,10 +159,10 @@ def load_manifest(manifest_path: Path) -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as exc:
         raise RuntimeError(f"Cannot read URL cache manifest: {exc}") from exc
     if not isinstance(manifest, dict):
-        raise RuntimeError("URL cache manifest is not a JSON object")
+        raise TypeError("URL cache manifest is not a JSON object")
     entries = manifest.setdefault("entries", {})
     if not isinstance(entries, dict):
-        raise RuntimeError("URL cache manifest entries are not a JSON object")
+        raise TypeError("URL cache manifest entries are not a JSON object")
     manifest.setdefault("version", MANIFEST_VERSION)
     return manifest
 
@@ -190,7 +195,7 @@ def save_manifest(manifest_path: Path, data: dict[str, Any]) -> None:
 class HTMLCleaner(HTMLParser):
     """Strip scripts, styles, navigation, and similar boilerplate."""
 
-    SKIP_TAGS = {
+    SKIP_TAGS: ClassVar[set[str]] = {
         "script",
         "style",
         "noscript",
@@ -267,8 +272,7 @@ def run_cmd(cmd: Sequence[str], input_bytes: bytes | None = None) -> str:
         proc = subprocess.run(
             list(cmd),
             input=input_bytes,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+            capture_output=True,
             check=True,
         )
     except FileNotFoundError as exc:
@@ -315,10 +319,10 @@ def detect_kind(url: str, content_type: str, data: bytes) -> str:
         return "rtf"
     if content_type == "application/epub+zip" or extension == ".epub":
         return "epub"
-    if (
-        content_type in {"text/markdown", "text/x-markdown"}
-        or extension in {".md", ".markdown"}
-    ):
+    if content_type in {"text/markdown", "text/x-markdown"} or extension in {
+        ".md",
+        ".markdown",
+    }:
         return "markdown"
     if content_type in {
         "text/plain",
@@ -381,7 +385,15 @@ def convert_to_markdown(
                     "pandoc is required for document conversion: sudo apt install pandoc"
                 )
             markdown = run_cmd(
-                ["pandoc", "-f", kind, "-t", "gfm-raw_html", "--wrap=none", tmp_file.name]
+                [
+                    "pandoc",
+                    "-f",
+                    kind,
+                    "-t",
+                    "gfm-raw_html",
+                    "--wrap=none",
+                    tmp_file.name,
+                ]
             )
             return markdown, "", f"pandoc-{kind}"
 
@@ -504,7 +516,7 @@ def fetch_via_tinyfish(url: str, timeout: int = 120) -> tuple[str, str]:
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise RuntimeError("TinyFish Fetch returned invalid JSON") from exc
     if not isinstance(body, dict):
-        raise RuntimeError("TinyFish Fetch returned an unexpected response")
+        raise TypeError("TinyFish Fetch returned an unexpected response")
 
     results = body.get("results")
     errors = body.get("errors") or []
@@ -515,7 +527,7 @@ def fetch_via_tinyfish(url: str, timeout: int = 120) -> tuple[str, str]:
 
     first = results[0]
     if not isinstance(first, dict):
-        raise RuntimeError("TinyFish Fetch returned an unexpected result")
+        raise TypeError("TinyFish Fetch returned an unexpected result")
     text = first.get("text") or first.get("markdown") or first.get("raw_content") or ""
     title = first.get("title") or ""
     if not isinstance(text, str) or not text.strip():
@@ -660,7 +672,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     if args.tinyfish:
         try:
             text, title = fetch_via_tinyfish(norm_url)
-        except (RuntimeError, OSError) as exc:
+        except (RuntimeError, TypeError, OSError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
         entry = store_entry(norm_url, text, "text/markdown", title, "tinyfish-fetch")
@@ -693,7 +705,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
         )
         try:
             text, title = fetch_via_tinyfish(norm_url)
-        except (RuntimeError, OSError) as exc:
+        except (RuntimeError, TypeError, OSError) as exc:
             print(f"ERROR: {exc}", file=sys.stderr)
             return 2
         converter = "tinyfish-fetch-fallback"
@@ -770,7 +782,10 @@ def cmd_rm(args: argparse.Namespace) -> int:
         except FileNotFoundError:
             pass
         except OSError as exc:
-            print(f"WARNING: manifest entry removed but file was not: {exc}", file=sys.stderr)
+            print(
+                f"WARNING: manifest entry removed but file was not: {exc}",
+                file=sys.stderr,
+            )
     print(f"Removed: {norm_url}")
     return 0
 
@@ -781,7 +796,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     get_parser = subparsers.add_parser("get", help="look up a URL in the cache only")
     get_parser.add_argument("url")
-    get_parser.add_argument("--max-age", type=float, default=None, help="max age in hours")
+    get_parser.add_argument(
+        "--max-age", type=float, default=None, help="max age in hours"
+    )
     get_parser.add_argument("--content", action="store_true", help="print file content")
     get_parser.add_argument("--json", action="store_true", help="print manifest entry")
     get_parser.set_defaults(func=cmd_get)
@@ -790,11 +807,21 @@ def build_parser() -> argparse.ArgumentParser:
         "fetch", help="return a cached file or fetch, convert, and cache"
     )
     fetch_parser.add_argument("url")
-    fetch_parser.add_argument("--refresh", action="store_true", help="ignore cache and re-fetch")
-    fetch_parser.add_argument("--tinyfish", action="store_true", help="use the TinyFish Fetch API")
-    fetch_parser.add_argument("--max-age", type=float, default=None, help="max age in hours")
-    fetch_parser.add_argument("--content", action="store_true", help="print file content")
-    fetch_parser.add_argument("--json", action="store_true", help="print manifest entry")
+    fetch_parser.add_argument(
+        "--refresh", action="store_true", help="ignore cache and re-fetch"
+    )
+    fetch_parser.add_argument(
+        "--tinyfish", action="store_true", help="use the TinyFish Fetch API"
+    )
+    fetch_parser.add_argument(
+        "--max-age", type=float, default=None, help="max age in hours"
+    )
+    fetch_parser.add_argument(
+        "--content", action="store_true", help="print file content"
+    )
+    fetch_parser.add_argument(
+        "--json", action="store_true", help="print manifest entry"
+    )
     fetch_parser.set_defaults(func=cmd_fetch)
 
     put_parser = subparsers.add_parser(
@@ -827,7 +854,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     except KeyboardInterrupt:
         return 130
-    except (RuntimeError, ValueError, OSError) as exc:
+    except (RuntimeError, TypeError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 

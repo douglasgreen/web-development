@@ -243,7 +243,7 @@ the default decisions, in this plan before seeding the files.
 
 
 def status_text(title: str) -> str:
-    return f"""# Book Status
+    return """# Book Status
 
 **Current stage:** 2 — Seeded (scaffold)
 
@@ -620,9 +620,7 @@ def main(argv: list[str] | None = None) -> int:
         default="general non-fiction",
         help="genre label for metadata.yaml",
     )
-    parser.add_argument(
-        "--language", default="en-US", help="BCP 47 language tag"
-    )
+    parser.add_argument("--language", default="en-US", help="BCP 47 language tag")
     args = parser.parse_args(argv)
     try:
         path = create_book(
