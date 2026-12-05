@@ -1,10 +1,13 @@
 # Chapter 1 — Programs, Machines, and Problems
 
-*Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose.*
+_Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose._
 
-**Guiding question.** What is a program, what machine does it run on, and what makes a problem well posed?
+**Guiding question.** What is a program, what machine does it run on, and what makes a problem well
+posed?
 
-**Provisional claim.** A program is a precise description of a computation over a machine model; learning to program means learning to state the problem, the model, and the evidence that the program solves it.
+**Provisional claim.** A program is a precise description of a computation over a machine model;
+learning to program means learning to state the problem, the model, and the evidence that the
+program solves it.
 
 ## 1. The problem and its model
 
@@ -20,7 +23,8 @@
 
 ## 4. The Debate
 
-[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a real technical dispute here.]
+[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a
+real technical dispute here.]
 
 ## 5. Summary
 
@@ -28,7 +32,8 @@
 
 ## Exercises
 
-[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include implementation, debugging, analysis, and test-design tasks.]
+[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include
+implementation, debugging, analysis, and test-design tasks.]
 
 ## Further reading
 
@@ -36,4 +41,4 @@
 
 ## Notes
 
-*No notes yet. Source notes will be added during research.*
+_No notes yet. Source notes will be added during research._

@@ -1,10 +1,13 @@
 # Chapter 1 — Bits, Gates, and the Machine Model
 
-*Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose.*
+_Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose._
 
-**Guiding question.** How does a pattern of bits become a value, an instruction, and an observable result?
+**Guiding question.** How does a pattern of bits become a value, an instruction, and an observable
+result?
 
-**Provisional claim.** A computer is a layered interpreter of representations; each layer preserves some information and discards some, and that tradeoff explains most performance and portability behavior.
+**Provisional claim.** A computer is a layered interpreter of representations; each layer preserves
+some information and discards some, and that tradeoff explains most performance and portability
+behavior.
 
 ## 1. The problem and its model
 
@@ -20,7 +23,8 @@
 
 ## 4. The Debate
 
-[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a real technical dispute here.]
+[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a
+real technical dispute here.]
 
 ## 5. Summary
 
@@ -28,7 +32,8 @@
 
 ## Exercises
 
-[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include implementation, debugging, analysis, and test-design tasks.]
+[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include
+implementation, debugging, analysis, and test-design tasks.]
 
 ## Further reading
 
@@ -36,4 +41,4 @@
 
 ## Notes
 
-*No notes yet. Source notes will be added during research.*
+_No notes yet. Source notes will be added during research._

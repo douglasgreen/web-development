@@ -1,20 +1,28 @@
 # Introduction to Computer Science
 
-*Programming, Memory, and Problem Solving*
+_Programming, Memory, and Problem Solving_
 
-**Book 1 of 17** in the integrated web-development series. The book is at **Stage 1 — Plan the book**: the full plan, chapter program, appendices, visual register, data register, and budget are written. Stage 2 seeds the manuscript files.
+**Book 1 of 17** in the integrated web-development series. The book is at **Stage 1 — Plan the
+book**: the full plan, chapter program, appendices, visual register, data register, and budget are
+written. Stage 2 seeds the manuscript files.
 
 ## What this book does
 
-The book teaches Python 3 programming and the problem-solving habits behind it: expressions, control flow, functions, collections, modules, files, errors, testing, memory and aliasing, a first model of cost, debugging, refactoring, and a capstone project. It is written for readers with no prior programming experience who are comfortable with a computer and a terminal.
+The book teaches Python 3 programming and the problem-solving habits behind it: expressions, control
+flow, functions, collections, modules, files, errors, testing, memory and aliasing, a first model of
+cost, debugging, refactoring, and a capstone project. It is written for readers with no prior
+programming experience who are comfortable with a computer and a terminal.
 
-The thesis is: programming is disciplined problem solving over an explicit machine model. Fluency comes from connecting syntax, control flow, data, memory, and evidence of correctness, not from memorizing a language.
+The thesis is: programming is disciplined problem solving over an explicit machine model. Fluency
+comes from connecting syntax, control flow, data, memory, and evidence of correctness, not from
+memorizing a language.
 
 ## Plan at a glance
 
 - **Length:** 30 chapters in 7 parts, with a 10,000-word Introduction.
 - **Capstone:** a small reading log built across Chapters 28–30.
-- **Appendices:** A, Python language and standard-library reference; B, command-line and tooling guide; C, worked exercise answers.
+- **Appendices:** A, Python language and standard-library reference; B, command-line and tooling
+  guide; C, worked exercise answers.
 - **Back matter:** glossary and further reading.
 - **Visuals:** seven original figures.
 - **Tables:** nine display tables supported by six data records.
@@ -31,9 +39,11 @@ The thesis is: programming is disciplined problem solving over an explicit machi
 ## Book records
 
 - **Metadata:** [`metadata.yaml`](metadata.yaml).
-- **Book plan:** [`outline.md`](outline.md) — overview, parts, chapters, appendices, back matter, visuals, data, budget, and conventions.
+- **Book plan:** [`outline.md`](outline.md) — overview, parts, chapters, appendices, back matter,
+  visuals, data, budget, and conventions.
 - **Current state:** [`status.md`](status.md) — stage, file status, production status, and blockers.
-- **Visual register:** [`visuals.md`](visuals.md) — seven figures with claims, captions, alt text, assets, rights, and status.
+- **Visual register:** [`visuals.md`](visuals.md) — seven figures with claims, captions, alt text,
+  assets, rights, and status.
 - **Manuscript:** [`front/`](front/), [`body/`](body/), and [`back/`](back/).
 - **Data:** [`data/`](data/) — the records behind the tables, planned in Stage 5.
 - **Visual assets:** [`images/`](images/) — the cover and publication images.

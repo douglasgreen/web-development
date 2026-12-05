@@ -1,10 +1,12 @@
 # Chapter 1 — What an Operating System Provides
 
-*Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose.*
+_Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose._
 
-**Guiding question.** Which problems does the operating system solve so that ordinary programs do not have to?
+**Guiding question.** Which problems does the operating system solve so that ordinary programs do
+not have to?
 
-**Provisional claim.** The OS is an abstraction layer plus a resource manager; every abstraction it offers has a cost, a failure mode, and a boundary that programs can observe.
+**Provisional claim.** The OS is an abstraction layer plus a resource manager; every abstraction it
+offers has a cost, a failure mode, and a boundary that programs can observe.
 
 ## 1. The problem and its model
 
@@ -20,7 +22,8 @@
 
 ## 4. The Debate
 
-[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a real technical dispute here.]
+[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a
+real technical dispute here.]
 
 ## 5. Summary
 
@@ -28,7 +31,8 @@
 
 ## Exercises
 
-[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include implementation, debugging, analysis, and test-design tasks.]
+[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include
+implementation, debugging, analysis, and test-design tasks.]
 
 ## Further reading
 
@@ -36,4 +40,4 @@
 
 ## Notes
 
-*No notes yet. Source notes will be added during research.*
+_No notes yet. Source notes will be added during research._

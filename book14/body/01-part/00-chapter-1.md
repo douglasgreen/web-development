@@ -1,10 +1,11 @@
 # Chapter 1 — Adversaries, Assets, and Threat Models
 
-*Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose.*
+_Stage 0 scaffold. The Stage 1 plan will replace this entry; Stage 4 drafts the prose._
 
 **Guiding question.** What are we protecting, from whom, and with what evidence?
 
-**Provisional claim.** A security control is meaningful only against a stated adversary and asset; threat modeling turns a list of attacks into a design decision.
+**Provisional claim.** A security control is meaningful only against a stated adversary and asset;
+threat modeling turns a list of attacks into a design decision.
 
 ## 1. The problem and its model
 
@@ -20,7 +21,8 @@
 
 ## 4. The Debate
 
-[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a real technical dispute here.]
+[What is settled, what is open, the lesson, and the map of positions. The computing genre requires a
+real technical dispute here.]
 
 ## 5. Summary
 
@@ -28,7 +30,8 @@
 
 ## Exercises
 
-[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include implementation, debugging, analysis, and test-design tasks.]
+[Ten to twenty exercises, graded from routine to open-ended, will be added in Stage 4. They include
+implementation, debugging, analysis, and test-design tasks.]
 
 ## Further reading
 
@@ -36,4 +39,4 @@
 
 ## Notes
 
-*No notes yet. Source notes will be added during research.*
+_No notes yet. Source notes will be added during research._

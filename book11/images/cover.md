@@ -2,9 +2,8 @@
 
 **Status:** Planned. This book ships without a cover image.
 
-`visuals.md` records interior maps, figures, and images. This file is the
-cover's production and rights record; the cover is not counted as an interior
-visual.
+`visuals.md` records interior maps, figures, and images. This file is the cover's production and
+rights record; the cover is not counted as an interior visual.
 
 Add `cover.jpg` to this directory and fill in this record before release.
 
@@ -20,13 +19,12 @@ Add `cover.jpg` to this directory and fill in this record before release.
 
 ## Build derivative
 
-`make cover BOOK=book11` writes an 80% JPEG derivative to
-`build/book11/images/cover.jpg`. The 100% master is the KDP marketing-cover
-upload.
+`make cover BOOK=book11` writes an 80% JPEG derivative to `build/book11/images/cover.jpg`. The 100%
+master is the KDP marketing-cover upload.
 
 ## EPUB policy
 
 - `make epub BOOK=book11` produces the KDP EPUB without a cover.
-- `make epub-with-cover BOOK=book11` produces a separate wide-distribution
-  EPUB with the cover when `images/cover.jpg` exists.
+- `make epub-with-cover BOOK=book11` produces a separate wide-distribution EPUB with the cover when
+  `images/cover.jpg` exists.
 - The cover alt text comes from `metadata.yaml` (`cover-image-alt`).
